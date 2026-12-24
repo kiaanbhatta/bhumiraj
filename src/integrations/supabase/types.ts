@@ -206,6 +206,34 @@ export type Database = {
         }
         Relationships: []
       }
+      discount_codes: {
+        Row: {
+          code: string
+          created_at: string
+          discount_percentage: number
+          expires_at: string
+          id: string
+          whatsapp_number: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          created_at?: string
+          discount_percentage: number
+          expires_at?: string
+          id?: string
+          whatsapp_number?: string | null
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          discount_percentage?: number
+          expires_at?: string
+          id?: string
+          whatsapp_number?: string | null
+        }
+        Relationships: []
+      }
       events: {
         Row: {
           created_at: string
@@ -1294,7 +1322,25 @@ export type Database = {
         }
         Returns: string
       }
+      delete_discount_code: { Args: { _id: string }; Returns: undefined }
       delete_sale: { Args: { _sale_id: string }; Returns: undefined }
+      generate_discount_code: {
+        Args: { _percentage: number; _whatsapp?: string }
+        Returns: {
+          code: string
+          created_at: string
+          discount_percentage: number
+          expires_at: string
+          id: string
+          whatsapp_number: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "discount_codes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1306,6 +1352,40 @@ export type Database = {
       process_sale_return: {
         Args: { _items: Json; _reason?: string; _sale_id: string }
         Returns: string
+      }
+      redeem_discount_code: {
+        Args: { _code: string }
+        Returns: {
+          code: string
+          created_at: string
+          discount_percentage: number
+          expires_at: string
+          id: string
+          whatsapp_number: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "discount_codes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      verify_discount_code: {
+        Args: { _code: string }
+        Returns: {
+          code: string
+          created_at: string
+          discount_percentage: number
+          expires_at: string
+          id: string
+          whatsapp_number: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "discount_codes"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
     }
     Enums: {
