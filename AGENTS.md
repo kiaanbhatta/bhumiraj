@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Discount-code writes run through admin-checked PostgreSQL RPCs; clients have only RLS-protected SELECT access. Redemption is an atomic conditional DELETE to enforce single use without retaining used codes.

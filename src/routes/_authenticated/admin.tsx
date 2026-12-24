@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 
 import { ItemsTab, NewSaleTab, ReportsTab, SalesTab, StockTab } from "@/components/admin/InventoryTabs";
+import { DiscountCodesTab } from "@/components/admin/DiscountCodesTab";
 import { ResourceManager, type ResourceConfig } from "@/components/admin/ResourceManager";
 import { EmptyState, ListSkeleton } from "@/components/common/States";
 import { PageHero, PublicLayout } from "@/components/layout/PublicLayout";
@@ -92,6 +93,7 @@ function AdminPage() {
             <TabsTrigger value="new-sale">New sale</TabsTrigger>
             <TabsTrigger value="sales">Sales</TabsTrigger>
             <TabsTrigger value="reports">Reports</TabsTrigger>
+            <TabsTrigger value="discount-codes">Discount Codes</TabsTrigger>
             <TabsTrigger value="settings">Site settings</TabsTrigger>
             </TabsList>
           </div>
@@ -159,6 +161,9 @@ function AdminPage() {
           </TabsContent>
           <TabsContent value="settings" className="pt-6">
             <SettingsTab />
+          </TabsContent>
+          <TabsContent value="discount-codes" className="pt-6">
+            <DiscountCodesTab />
           </TabsContent>
         </Tabs>
       </section>
